@@ -101,9 +101,7 @@ nest_studies <- function(studies, start_col, end_col) {
   tmp_new <- tmp_new[-(1:2), ]
 
   tmp_new |>
-    dplyr::mutate(
-      outcome_recorded = !is.na(dplyr::across(2))
-    ) |>
+    dplyr::mutate(outcome_recorded = !is.na(dplyr::across(2))) |>
     tidyr::pivot_longer(
       -c(`Unique ref no`, outcome_recorded),
       names_to = "outcome_info",
