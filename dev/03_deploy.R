@@ -16,5 +16,7 @@ deploy <- function(server_name, app_id) {
   )
 }
 
-deploy("connect.strategyunitwm.nhs.uk", 246)
-deploy("connect.su.mlcsu.org", 118)
+deploy(
+  "connect.strategyunitwm.nhs.uk",
+  "fb746f21-487e-4f61-9f3b-1eec0803a39c"
+)
