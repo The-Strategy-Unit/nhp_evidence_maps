@@ -27,6 +27,7 @@ Imports:
     markdown,
     pins,
     pkgload,
+    progress,
     purrr,
     readxl,
     shiny (>= 1.7.4),
