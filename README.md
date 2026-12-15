@@ -4,9 +4,9 @@ Visit the app: https://connect.strategyunitwm.nhs.uk/nhp_evidence_map/
 
 ## About
 
-Evidence maps are a way of visually displaying the body of literature in a specific field in order to show gaps in evidence or study characteristics. 
+Evidence maps are a way of visually displaying the body of literature in a specific field in order to show gaps in evidence or study characteristics.
 
-This shiny application will allow for the interactive exploration of the literature through tools such as evidence maps and text searching. 
+This shiny application will allow for the interactive exploration of the literature through tools such as evidence maps and text searching.
 
 The application currently uses a dataset containing information about each evidence, such as author, publication date, and study characteristics.
 This information is then used to create an evidence map of all of the evidence as well as a free text search in order to search the evidence in the dataset by their title or author.
@@ -44,9 +44,9 @@ file <- "spreadsheet.xlsx"
 sheet_names <- readxl::excel_sheets(file)
 
 sheets_list <- purrr::map(
-  sheet_names, 
+  sheet_names,
   \(x) suppressMessages(readxl::read_xlsx(file, sheet = x))
-) |> 
+) |>
   purrr::set_names(sheet_names)
 
 # Write to pin with custom 'notes' metadata
@@ -61,6 +61,12 @@ board |> pins::pin_write(
 board |> pins::pin_versions(pin_name)  # should see new version
 pins::pin_meta(board, pin_name)[["user"]][["notes"]]  # custom notes metadata
 ```
+
+### Run locally
+
+Populate a `.Renviron` file with the keys provided in `.Renviron.example`.
+Ask a member of the Data Science team for these values.
+You can use `devtools::load_all()` and then `run_app()` to load the app locally.
 
 ### Deploy
 
